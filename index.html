@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026/12/08陸昌讀書會任務活動</title>
+<style>
+:root{--gold:#ffd66b;--red:#9e1022;--deep:#390711;--cream:#fff8e7;--panel:rgba(255,255,255,.09)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Microsoft JhengHei",Arial,sans-serif;color:var(--cream);background:radial-gradient(ellipse at top,#8d182b 0,#4d0b18 48%,#21040b 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(circle,#ffd66b 1px,transparent 1.8px),radial-gradient(circle,#fff 1px,transparent 1.8px);background-size:83px 83px,127px 127px;background-position:0 0,30px 45px;opacity:.22}
+header{text-align:center;padding:28px 16px 12px}
+.kicker{color:var(--gold);letter-spacing:5px;font-size:13px;font-weight:700}
+h1{margin:8px 0 5px;font-size:clamp(30px,5vw,52px);text-shadow:0 3px 0 #590914,0 0 25px #ffcb55}
+.subtitle{color:#ffe9d1;opacity:.88}
+.layout{display:grid;grid-template-columns:minmax(280px,350px) minmax(0,1fr);gap:20px;max-width:1250px;margin:18px auto 38px;padding:0 18px}
+.panel{background:var(--panel);border:1px solid rgba(255,214,107,.32);border-radius:18px;padding:20px;box-shadow:0 15px 35px #15020766;backdrop-filter:blur(7px)}
+.panel h2{font-size:18px;margin:0 0 14px;color:var(--gold)}
+label{display:block;font-size:13px;color:#ffe9d1;margin:12px 0 6px}
+input,textarea,select{width:100%;border:1px solid #d9a6a0;background:#fff9ee;color:#3b1013;border-radius:9px;padding:10px 11px;font:inherit;outline:none}
+textarea{min-height:130px;resize:vertical;line-height:1.5}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:10px;padding:11px 14px;transition:transform .15s,filter .15s}
+button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+button:active{transform:translateY(1px)}
+.btn-gold{background:linear-gradient(135deg,#fff0a6,#f4b82c);color:#4b1110;box-shadow:0 4px 0 #b16c16}
+.btn-light{background:#fff2df;color:#641322}
+.btn-outline{border:1px solid #e9bd8c;background:transparent;color:#ffe9d1}
+.btn-red{background:#6c1020;color:#fff0df;border:1px solid #c96b70}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn-row button{flex:1}
+.small{font-size:12px;line-height:1.6;color:#f4cfd0}
+.main{display:flex;flex-direction:column;gap:18px}
+.draw-stage{text-align:center;min-height:355px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.draw-stage:before{content:"";position:absolute;width:340px;height:340px;border:1px solid #ffd66b66;border-radius:50%;box-shadow:0 0 0 18px #ffd66b0a,0 0 0 42px #ffd66b08;pointer-events:none}
+.prize-label{font-size:14px;letter-spacing:3px;color:var(--gold);position:relative}
+.prize-name{font-size:clamp(22px,3vw,34px);font-weight:800;margin:10px 0 5px;position:relative}
+.winner-display{font-size:clamp(30px,5vw,58px);font-weight:900;line-height:1.25;min-height:90px;display:flex;align-items:center;justify-content:center;max-width:100%;overflow-wrap:anywhere;padding:12px;color:#fff3bf;text-shadow:0 0 18px #ffbe36,0 4px 0 #7a1420;position:relative}
+.winner-display.spinning{animation:pulse .14s infinite alternate}
+@keyframes pulse{from{opacity:.68;transform:scale(.98)}to{opacity:1;transform:scale(1.02)}}
+#drawBtn{font-size:22px;padding:15px 38px;min-width:220px;margin-top:10px;position:relative}
+#drawBtn:disabled{opacity:.6;cursor:wait}
+.hint{font-size:12px;color:#f2c9c5;margin-top:12px;position:relative}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#fff8e710;border:1px solid #ffd66b2c;border-radius:12px;padding:12px;text-align:center}
+.stat strong{display:block;color:var(--gold);font-size:25px}
+.stat span{font-size:12px;color:#f6d8d2}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.section-head h2{margin:0}
+.list{display:flex;flex-direction:column;gap:8px;max-height:300px;overflow:auto}
+.winner-item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff8e710;border:1px solid #ffd66b26;border-radius:10px;padding:10px 12px}
+.winner-item b{color:#fff0b4}
+.winner-item small{color:#f2c9c5}
+.empty{font-size:13px;color:#e8c5c2;text-align:center;padding:18px}
+.prize-editor{display:grid;grid-template-columns:1fr 1fr 75px auto;gap:7px;margin-bottom:8px;align-items:center}
+.prize-editor input{padding:9px;font-size:13px}
+.prize-editor button{padding:8px 10px}
+.status{min-height:20px;color:#ffdf8a;font-size:13px;margin-top:8px}
+footer{text-align:center;color:#cda5a6;font-size:12px;padding:0 16px 22px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.draw-stage{min-height:300px}.prize-editor{grid-template-columns:1fr 1fr 65px auto}}
+@media(max-width:440px){.panel{padding:15px}.row{grid-template-columns:1fr}.prize-editor{grid-template-columns:1fr 1fr}.prize-editor button{grid-column:span 2}.stats{gap:6px}.stat{padding:9px 4px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker"></div>
+  <h1>🎊 2026/12/08陸昌讀書會任務活動 🎊</h1>
+  <div class="subtitle">準備好了嗎，任務即將開始！</div>
+</header>
+<div class="layout">
+  <aside class="panel">
+    <h2>⚙️ 設定</h2>
+    <label for="eventName">活動名稱</label>
+    <input id="eventName" value="陸昌讀書會任務活動" maxlength="40">
+    <label for="names">名單（一行一位，可直接貼上姓名）</label>
+    <textarea id="names" placeholder=""></textarea>
+    <div class="btn-row">
+      <button class="btn-light" id="loadNames">載入名單</button>
+      <button class="btn-outline" id="sampleNames">載入範例</button>
+    </div>
+    <label for="csvFile">或匯入 CSV／TXT 名單</label>
+    <input id="csvFile" type="file" accept=".csv,.txt">
+    <div class="row">
+      <div><label for="noRepeat">執行後不再參加</label><select id="noRepeat"><option value="yes">是，不重複執行</option><option value="no">否，可再次執行</option></select></div>
+      <div><label for="drawCount">每次抽出人數</label><input id="drawCount" type="number" min="1" max="100" value="1"></div>
+    </div>
+    <div class="btn-row"><button class="btn-outline" id="resetPool">重設可抽名單</button></div>
+    <div class="status" id="status" role="status"></div>
+    <hr style="border:0;border-top:1px solid #ffd66b33;margin:18px 0">
+    <div class="section-head"><h2>🏆 項目設定</h2><button class="btn-outline" id="addPrize">＋ 新增</button></div>
+    <div id="prizeEditors"></div>
+    <div class="btn-row"><button class="btn-gold" id="savePrizes">儲存項目設定</button></div>
+    <p class="small">提示：名額是每次執行可抽出的人數上限。執行結果只保存在目前瀏覽器頁面，建議結束後匯出留存。</p>
+  </aside>
+
+  <main class="main">
+    <section class="panel draw-stage">
+      <div class="prize-label">執行項目</div>
+      <div class="prize-name" id="currentPrize">請先設定項目</div>
+      <div class="winner-display" id="winnerDisplay">執行者是誰？</div>
+      <button class="btn-gold" id="drawBtn">🎉 開始執行</button>
+      <div class="hint" id="drawHint">載入名單並設定項目後即可開始</div>
+    </section>
+    <section class="stats">
+      <div class="stat"><strong id="totalCount">0</strong><span>名單總人數</span></div>
+      <div class="stat"><strong id="remainingCount">0</strong><span>目前可抽人數</span></div>
+      <div class="stat"><strong id="winnerCount">0</strong><span>已執行人次</span></div>
+    </section>
+    <section class="panel">
+      <div class="section-head"><h2>🎁 執行紀錄</h2><div class="btn-row" style="margin:0"><button class="btn-outline" id="exportBtn">匯出 CSV</button><button class="btn-red" id="clearWinners">清除紀錄</button></div></div>
+      <div class="list" id="winnerList"><div class="empty">尚未有執行紀錄</div></div>
+    </section>
+  </main>
+</div>
+<footer></footer>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  let participants = [];
+  let available = [];
+  let winners = [];
+  let prizes = [
+    {name:'抽兩位', gift:'相互猜拳輸的給贏的一個讚👍', quota:2},
+    {name:'下一個項目抽一位', gift:'大叫我愛陸昌,年終發6個月🤩', quota:1},
+    {name:'下一個項目抽一位', gift:'獲取精美小禮物🎁', quota:1}
+  ];
+  let currentPrizeIndex = 0;
+  let spinning = false;
+  let spinTimer = null;
+
+  function setStatus(msg){ $('status').textContent = msg; }
+  function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  function updateStats(){
+    $('totalCount').textContent = participants.length;
+    $('remainingCount').textContent = available.length;
+    $('winnerCount').textContent = winners.length;
+  }
+  function renderPrizeEditors(){
+    $('prizeEditors').innerHTML = prizes.map((p,i)=>`
+      <div class="prize-editor" data-index="${i}">
+        <input class="p-name" aria-label="項目" value="${escapeHtml(p.name)}" placeholder="項目名稱">
+        <input class="p-gift" aria-label="內容" value="${escapeHtml(p.gift)}" placeholder="內容">
+        <input class="p-quota" aria-label="名額" type="number" min="1" max="999" value="${Math.max(1,Number(p.quota)||1)}" title="名額">
+        <button class="btn-red remove-prize" type="button" title="刪除項目">刪除</button>
+      </div>`).join('');
+    $('prizeEditors').querySelectorAll('.remove-prize').forEach(btn=>btn.addEventListener('click',e=>{
+      const i=Number(e.currentTarget.closest('.prize-editor').dataset.index);
+      if(prizes.length<=1){setStatus('至少需要保留一個項目。');return;}
+      prizes.splice(i,1); if(currentPrizeIndex>=prizes.length) currentPrizeIndex=prizes.length-1;
+      renderPrizeEditors(); renderCurrentPrize();
+    }));
+  }
+  function readPrizeEditors(){
+    const rows=[...$('prizeEditors').querySelectorAll('.prize-editor')];
+    prizes=rows.map(row=>({
+      name:row.querySelector('.p-name').value.trim()||'未命名項目',
+      gift:row.querySelector('.p-gift').value.trim(),
+      quota:Math.max(1,Math.min(999,parseInt(row.querySelector('.p-quota').value,10)||1))
+    }));
+    if(currentPrizeIndex>=prizes.length) currentPrizeIndex=0;
+  }
+  function renderCurrentPrize(){
+    const p=prizes[currentPrizeIndex];
+    $('currentPrize').textContent=p ? `${p.name}${p.gift ? '｜'+p.gift : ''}` : '請先設定項目';
+    const got=winners.filter(w=>w.prizeIndex===currentPrizeIndex).length;
+    $('drawHint').textContent=p ? `本名額：${p.quota} 位｜已抽出：${got} 位` : '請先新增項目';
+  }
+  function renderWinners(){
+    if(!winners.length){$('winnerList').innerHTML='<div class="empty">尚未有執行紀錄</div>';return;}
+    $('winnerList').innerHTML=[...winners].reverse().map((w,revIndex)=>`
+      <div class="winner-item"><div><b>${escapeHtml(w.name)}</b><br><small>${escapeHtml(w.prize)}${w.gift?'｜'+escapeHtml(w.gift):''}</small></div><small>${escapeHtml(w.time)}</small></div>`).join('');
+  }
+  function refresh(){updateStats();renderWinners();renderCurrentPrize();}
+  function loadNames(text){
+    const list=text.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+    // A line may be a CSV row; use the first column as the name.
+    participants=list.map(x=>x.split(',')[0].replace(/^"|"$/g,'').trim()).filter(Boolean);
+    available=[...participants]; winners=[]; currentPrizeIndex=0;
+    $('winnerDisplay').textContent=participants.length?'準備好了嗎?':'請先載入名單';
+    setStatus(participants.length?`已載入 ${participants.length} 位參加者。`:'沒有讀取到姓名，請檢查名單。');
+    refresh();
+  }
+  function selectNextPrize(){
+    if(!prizes.length)return -1;
+    for(let step=0;step<prizes.length;step++){
+      const idx=(currentPrizeIndex+step)%prizes.length;
+      const p=prizes[idx];
+      const got=winners.filter(w=>w.prizeIndex===idx).length;
+      if(got<p.quota)return idx;
+    }
+    return -1;
+  }
+  function draw(){
+    if(spinning)return;
+    readPrizeEditors();
+    if(!participants.length){setStatus('請先輸入或匯入名單。');return;}
+    const pIndex=selectNextPrize();
+    if(pIndex<0){setStatus('所有項目名額已抽完。');$('drawHint').textContent='執行完畢';return;}
+    currentPrizeIndex=pIndex;renderCurrentPrize();
+    const count=Math.max(1,Math.min(100,parseInt($('drawCount').value,10)||1));
+    const noRepeat=$('noRepeat').value==='yes';
+    const pool=noRepeat?available:participants;
+    if(pool.length===0){setStatus('可抽名單已用完，請重設名單或調整不重複執行設定。');return;}
+    const prize=prizes[pIndex];
+    const already=winners.filter(w=>w.prizeIndex===pIndex).length;
+    const amount=Math.min(count,prize.quota-already,pool.length);
+    if(amount<=0){setStatus('本項目名額已抽完。');return;}
+    spinning=true;$('drawBtn').disabled=true;$('drawBtn').textContent='派工中…';
+    $('winnerDisplay').classList.add('spinning');
+    let ticks=0;
+    spinTimer=setInterval(()=>{
+      const preview=pool[Math.floor(Math.random()*pool.length)];
+      $('winnerDisplay').textContent=preview;
+      ticks++;
+      if(ticks>=22){
+        clearInterval(spinTimer);spinTimer=null;
+        const shuffled=[...pool];
+        for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}
+        const chosen=shuffled.slice(0,amount);
+        const time=new Date().toLocaleString('zh-TW',{hour12:false});
+        chosen.forEach(name=>{
+          winners.push({name,prize:prize.name,gift:prize.gift,prizeIndex:pIndex,time});
+          if(noRepeat){const pos=available.indexOf(name);if(pos>=0)available.splice(pos,1);}
+        });
+        $('winnerDisplay').classList.remove('spinning');
+        $('winnerDisplay').textContent=chosen.join('、');
+        spinning=false;$('drawBtn').disabled=false;$('drawBtn').textContent='🎉 開始執行';
+        setStatus(`恭喜！${chosen.length} 位執行。`);
+        refresh();
+        if(winners.filter(w=>w.prizeIndex===pIndex).length>=prize.quota){
+          const next=selectNextPrize();
+          if(next>=0) currentPrizeIndex=next;
+          renderCurrentPrize();
+        }
+      }
+    },95);
+  }
+  $('loadNames').addEventListener('click',()=>loadNames($('names').value));
+  $('sampleNames').addEventListener('click',()=>{
+    const sample=Array.from({length:30},(_,i)=>`參加者${String(i+1).padStart(2,'0')}`).join('\n');
+    $('names').value=sample;loadNames(sample);
+  });
+  $('csvFile').addEventListener('change',async e=>{
+    const file=e.target.files[0];if(!file)return;
+    try{const text=await file.text();$('names').value=text;loadNames(text);}catch(err){setStatus('檔案讀取失敗，請改用 UTF-8 CSV 或 TXT。');}
+  });
+  $('resetPool').addEventListener('click',()=>{
+    available=[...participants];winners=[];currentPrizeIndex=0;
+    $('winnerDisplay').textContent='名單已重設';setStatus('已重設可抽名單並清除執行紀錄。');refresh();
+  });
+  $('addPrize').addEventListener('click',()=>{readPrizeEditors();prizes.push({name:`新項目${prizes.length+1}`,gift:'',quota:1});renderPrizeEditors();renderCurrentPrize();});
+  $('savePrizes').addEventListener('click',()=>{readPrizeEditors();renderPrizeEditors();renderCurrentPrize();setStatus('項目設定已儲存。');});
+  $('drawBtn').addEventListener('click',draw);
+  $('clearWinners').addEventListener('click',()=>{
+    if(!confirm('確定清除所有執行紀錄？此動作無法復原。'))return;
+    winners=[];available=[...participants];currentPrizeIndex=0;$('winnerDisplay').textContent='紀錄已清除';setStatus('已清除執行紀錄，所有參加者重新可抽。');refresh();
+  });
+  $('exportBtn').addEventListener('click',()=>{
+    if(!winners.length){setStatus('目前沒有執行紀錄可匯出。');return;}
+    const rows=[['姓名','項目','內容','執行時間'],...winners.map(w=>[w.name,w.prize,w.gift,w.time])];
+    const csv='\uFEFF'+rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+    const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+    const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='員工執行紀錄.csv';a.click();URL.revokeObjectURL(url);
+  });
+  $('eventName').addEventListener('input',()=>{$('currentPrize').setAttribute('aria-label',$('eventName').value);});
+  renderPrizeEditors();refresh();
+})();
+</script>
+</body>
+</html>
